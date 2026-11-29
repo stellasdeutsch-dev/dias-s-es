@@ -21,6 +21,7 @@
 </style>
 <script defer src="../assets/gsap-bundle.min.js"></script>
 
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var _d=document.documentElement;_d.classList.add('pre');setTimeout(function(){_d.classList.remove('pre')},2600)}}catch(e){}</script>
 <style>
 :root{
   --sky:#46B4EC;--sky-2:#2B9BDD;--sky-3:#1E86C8;--sky-l:#E4F4FD;--sky-m:#BFE5F8;
@@ -137,7 +138,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .zoo-sign .row:hover{background:var(--sky-m)}
 .zoo-sign img{width:56px;height:56px;object-fit:contain}
 .zoo-sign b{font:700 24px/1.1 Oswald,sans-serif}
-.zoo-sign span{display:block;font-size:14px;color:var(--mute)}
+.zoo-sign .row>div>span{display:block;font-size:14px;color:var(--mute)}
 
 /* route */
 .route{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;position:relative}
@@ -660,14 +661,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px}
 .sw-sent b{display:inline-block}
 .sw-note{margin:10px 0 0;color:var(--ink-2)}
 .author{display:grid;gap:18px;margin-top:24px;background:#fff;border-radius:var(--r);padding:clamp(16px,3vw,28px);box-shadow:var(--sh-s);align-items:center}
-@media(min-width:900px){.author{grid-template-columns:1.1fr 1fr}}
+@media(min-width:700px){.author{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(22px,3vw,44px)}}
+@media(min-width:1040px){.author{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
 .author figure{margin:0}
-.au-ph img{width:100%;height:auto;border-radius:22px;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.au-ph{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:3/4;background:var(--sky-l)}
+.au-ph img{width:100%;height:100%;object-fit:cover}
 .au-tx{display:grid;grid-template-columns:1fr 130px;gap:6px 16px;align-items:start}
 .au-tx h3{font:700 clamp(30px,6vw,44px)/1 Oswald,sans-serif;color:var(--sky-3);margin:0;grid-column:1/-1}
 .au-tx p{margin:0 0 6px;grid-column:1}
 .au-ph2{grid-column:2;grid-row:2/5}
-.au-ph2 img{width:100%;height:auto;border-radius:18px;aspect-ratio:3/4;object-fit:cover;object-position:50% 60%}
+.au-ph2{overflow:hidden;border-radius:18px;aspect-ratio:3/4;background:var(--sky-l)}
+.au-ph2 img{width:100%;height:100%;object-fit:cover}
 @media(max-width:480px){.au-tx{grid-template-columns:1fr 96px}}
 .weeks{margin-top:24px;background:#fff;border-radius:var(--r);padding:clamp(18px,3vw,30px);box-shadow:var(--sh-s)}
 .weeks h3{font:700 clamp(24px,5vw,32px)/1.1 Oswald,sans-serif;color:var(--sky-3);margin:0 0 4px}
@@ -732,6 +736,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px}
 .bx p{margin:0;color:var(--ink-2);font-size:16px}
 .bx b{color:var(--ink)}
 @media(min-width:700px){.bx.wide{grid-column:1/-1}}
+@media(min-width:1040px){.bx.g2{grid-column:span 2}}
 .lexn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 @media(min-width:700px){.lexn{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .lexn div{background:var(--sky-l);border-radius:16px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background .2s}
@@ -773,7 +778,7 @@ html.js .day:not(.in) .seg{transform:scaleX(0)}
 .wk{display:grid;gap:14px;margin-top:14px;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:var(--sh-s);align-items:center}
 @media(min-width:800px){.wk{grid-template-columns:auto 1fr}}
 .wk ol{list-style:none;padding:0;margin:0;display:flex;gap:6px;min-width:0}
-.wk li{flex:1 1 0;min-width:0;max-width:48px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;transition:translate .2s}
+.wk li{flex:0 0 40px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;transition:translate .2s}
 .wk li:hover{translate:0 -2px}
 .wk li.on{background:var(--sky-2);color:#fff}
 .wk li.pr2{background:var(--orange);color:#fff}
@@ -808,8 +813,81 @@ html.js .day:not(.in) .seg{transform:scaleX(0)}
 .wa-l:hover{color:var(--sand)}
 .wa-l.dark{color:var(--sky-3);box-shadow:inset 0 -1px 0 var(--sky-m)}
 .wa-l.dark:hover{color:var(--red)}
+/* ===== v2: rhythm, cards, press feedback, motion hooks ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease-x:cubic-bezier(.2,0,0,1);--sh-h:0 22px 44px rgba(11,95,128,.17)}
+.sec{padding:clamp(76px,11vw,140px) 0}
+.sec-head{margin-bottom:clamp(30px,4.4vw,54px)}
+.num-badge{margin-bottom:18px;box-shadow:0 8px 18px rgba(43,155,221,.25)}
+.sub{line-height:1.5}
+/* smoother, unified card motion */
+.stop,.tile,.wc,.panel,.fam-row,.snd,.ex-c,.ch-r,.num,.st,.bx,.pr,.teaser,.shot,.ba-c,.stat,.lane,.ext,.mod,.ph3 figure,.weeks li,.zoo-sign .row,.co,.asm,.lexn div,.day .seg{transition-duration:.3s;transition-timing-function:var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .stop:hover,.ex-c:hover,.bx:hover,.panel:hover,.wc:hover,.st:hover,.num:hover,.stat:hover{translate:0 -5px;box-shadow:var(--sh-h)}
+  .co,.asm{transition-property:translate,box-shadow}
+  .co:hover{translate:0 -4px;box-shadow:var(--sh-s)}
+  .asm:hover{translate:0 -4px;box-shadow:var(--sh-h)}
+  .zoo-sign,.rule-strip,.mini,.weeks,.check,.pain .scene,.sit-out,.sit-scene,.author,.math,.contact .cbox,.glas-panel,.traitor,.qz,.switch,.wk,.big-rule,.build,.price-one,.ad-hero,.outro,.pain .fix,.jar-stage{transition:box-shadow .3s var(--ease-out),translate .3s var(--ease-out)}
+  .zoo-sign:hover,.rule-strip:hover,.mini:hover,.weeks:hover,.check:hover,.pain .scene:hover,.sit-out:hover,.sit-scene:hover,.author:hover,.math:hover,.contact .cbox:hover,.glas-panel:hover,.traitor:hover,.qz:hover,.wk:hover{box-shadow:var(--sh-h)}
+  .switch:hover,.big-rule:hover,.build:hover,.price-one:hover,.ad-hero:hover,.outro:hover,.pain .fix:hover,.jar-stage:hover{translate:0 -3px;box-shadow:var(--sh)}
+  .bub{transition:translate .25s var(--ease-out)}
+  .bub:hover{translate:0 -2px}
+  .bub.me:hover{translate:0 -2px}
+  .stop:hover b{background:var(--orange)}
+  .ex-c:hover .hd span,.stat:hover .e{rotate:-10deg;scale:1.12}
+  .au-ph:hover img,.au-ph2:hover img{scale:1.04}
+}
+.stop b{transition:background .25s var(--ease-out)}
+.ex-c .hd span,.stat .e{display:inline-block;transition:rotate .35s var(--ease-out),scale .35s var(--ease-out)}
+.au-ph img,.au-ph2 img{transition:scale .6s var(--ease-out)}
+/* press feedback */
+.btn{transition:background .2s ease,translate .25s var(--ease-out),box-shadow .25s var(--ease-out),scale .16s var(--ease-out)}
+.btn:active{scale:.97}
+.tab,.fbtn,.combo,.sw-btns button,.mode button,.sit-chips button,.menu-btn,.traitor .opts button,.glas-panel .opts button,.qz .bank button,.kbd button{transition-property:background,color,border-color,translate,filter,scale;transition-duration:.2s;transition-timing-function:var(--ease-out)}
+.tab:active,.fbtn:active,.combo:active,.sw-btns button:active,.mode button:active,.sit-chips button:active,.menu-btn:active,.traitor .opts button:active,.glas-panel .opts button:active,.qz .bank button:active,.qz .opt:active,.snd:active,.stop:active,.bx:active,.teaser:active{scale:.97}
+.qz .opt{transition:border-color .2s,background .2s,scale .16s var(--ease-out)}
+.card .fc{transition:box-shadow .25s var(--ease-out),scale .16s var(--ease-out)}
+.card .fc:active{scale:.97}
+.card .fl{transition:transform .6s cubic-bezier(.34,1.3,.5,1)}
+@media (hover:hover) and (pointer:fine){.card:not(.on) .fc:hover .em{scale:1.12;rotate:-6deg}}
+.card .em{transition:scale .3s var(--ease-out),rotate .3s var(--ease-out)}
+/* say buttons: press + equalizer while audio plays */
+.say{position:relative;transition:background .2s ease,color .2s ease,scale .16s var(--ease-out)}
+.say:hover{scale:1.06}
+.say:active{scale:.9}
+.say>.ic,.btn[data-say]>.ic{transition:opacity .25s var(--ease-x),scale .25s var(--ease-x),filter .25s var(--ease-x)}
+.eqz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;opacity:0;scale:.25;filter:blur(4px);pointer-events:none;transition:opacity .25s var(--ease-x),scale .25s var(--ease-x),filter .25s var(--ease-x)}
+.eqz i{display:block;width:3px;height:16px;border-radius:2px;background:currentColor;transform:scaleY(.35)}
+.btn[data-say]{position:relative}
+.btn .eqz{inset:0 auto 0 28px;width:20px}
+.speaking .eqz{opacity:1;scale:1;filter:none}
+.speaking .eqz i{animation:eqz .5s ease-in-out infinite alternate}
+.speaking .eqz i:nth-child(2){animation-duration:.38s;animation-delay:-.2s}
+.speaking .eqz i:nth-child(3){animation-duration:.6s;animation-delay:-.35s}
+.say.speaking,.wc .say.speaking{background:var(--sky-2);color:#fff}
+.say.speaking>.ic,.btn.speaking[data-say]>.ic{opacity:0;scale:.25;filter:blur(4px)}
+@keyframes eqz{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+/* big rule diagram */
+.big-rule .w>span{display:inline-block}
+.big-rule .bt{background:#fff;color:var(--der);border-radius:16px;padding:0 .2em;margin-left:.04em}
+.rule-strip .big>span{display:inline-block}
+/* hero: char split + sticker parallax */
+.hero .h1 .hc{display:inline-block;color:inherit}
+.hero .h1 .hc.tl{color:var(--sand)}
+.hero .stk,.prop{translate:0 calc(var(--dy,0px) + var(--py,0px))}
+html.gs .hero .script,html.gs .hero .h1{animation:none}
+html.pre .hero .script,html.pre .hero .h1,html.pre .hero .lead,html.pre .hero .row,html.pre .hero .meta,html.pre .hero .stk{opacity:0}
+/* layout fixes */
+.wc p{padding-right:104px}
+@media(max-width:759px){.wc img{width:96px}.wc p{padding-right:84px}.wc h3{max-width:calc(100% - 90px)}}
+.big-rule .say.speaking{background:#fff;color:var(--sky-3)}
+@media(min-width:1100px){.panels{grid-template-columns:repeat(6,minmax(0,1fr))}.panel{grid-column:span 2}.panel.p4,.panel.p5{grid-column:span 3}}
+@media(min-width:1040px){.au-tx{grid-template-columns:1fr 170px;gap:8px 24px}.au-tx p{font-size:18px}}
+.wk ol{flex-wrap:wrap}
+.wk li{font-size:14px}
+.check label>span{flex:1;min-width:0}
+.au-tx p{line-height:1.55}
 /* reveal */
-.rv{transition:transform .7s cubic-bezier(.2,1,.3,1),opacity .7s}
+html.js:not(.gs) .rv{transition:transform .7s cubic-bezier(.2,1,.3,1),opacity .7s}
 html.js .rv:not(.in){transform:translateY(26px)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -819,6 +897,7 @@ html.js .rv:not(.in){transform:translateY(26px)}
 }
 </style>
 
+<script src="../media/voice/voice.js?v=qajzvi"></script>
 </head>
 <body>
 
@@ -965,10 +1044,10 @@ html.js .rv:not(.in){transform:translateY(26px)}
       </div>
     </div>
     <div class="zoo-sign rv" aria-label="Примеры">
-      <div class="row"><img src="../media/t-hund.webp" alt="Собака" width="56" height="56"><div><b lang="en">The dog run<span class="der">s</span></b><span>собака бегает: хвост <span class="nb">-s</span></span></div><button class="say" type="button" data-say="The dog runs." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="row"><img src="../media/t-katze.webp" alt="Кошка" width="56" height="56"><div><b lang="en">The cat watch<span class="die">es</span></b><span>кошка смотрит: хвост <span class="nb">-es</span></span></div><button class="say" type="button" data-say="The cat watches." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="row"><img src="../media/t-eule.webp" alt="Сова" width="56" height="56"><div><b lang="en">The owl fl<span class="das">ies</span></b><span>сова летает: хвост <span class="nb">-ies</span></span></div><button class="say" type="button" data-say="The owl flies." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="row"><img src="../media/t-maus.webp" alt="Мышь" width="56" height="56"><div><b lang="en">The mice hide</b><span>мыши прячутся: их много, хвоста нет</span></div><button class="say" type="button" data-say="The mice hide." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+      <div class="row"><img src="../media/t-hund.webp" alt="Собака" width="56" height="56"><div><b lang="en">The dog run<span class="der">s</span></b><span>собака бегает: хвост&nbsp;<span class="nb">-s</span></span></div><button class="say" type="button" data-say="The dog runs." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <div class="row"><img src="../media/t-katze.webp" alt="Кошка" width="56" height="56"><div><b lang="en">The cat watch<span class="die">es</span></b><span>кошка смотрит: хвост&nbsp;<span class="nb">-es</span></span></div><button class="say" type="button" data-say="The cat watches." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <div class="row"><img src="../media/t-eule.webp" alt="Сова" width="56" height="56"><div><b lang="en">The owl fl<span class="das">ies</span></b><span>сова летает: хвост&nbsp;<span class="nb">-ies</span></span></div><button class="say" type="button" data-say="The owl flies." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <div class="row"><img src="../media/t-maus.webp" alt="Мышь" width="56" height="56"><div><b lang="en">The mice hide</b><span>мыши прячутся: их много, хвоста нет</span></div><button class="say" type="button" data-say="The mice hide." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
       <p class="hint"><svg class="ic"><use href="#i-eye"/></svg>Синий <span class="nb">-s</span>, красный <span class="nb">-es</span>, зелёный <span class="nb">-ies</span>. Так по всему сайту.</p>
     </div>
   </div>
@@ -998,9 +1077,9 @@ html.js .rv:not(.in){transform:translateY(26px)}
       <div class="stat rv"><span class="e" aria-hidden="true">✍️</span><div><b class="count" data-to="10">10</b><small>упражнений с разбором</small></div></div>
     </div>
     <div class="big-rule rv">
-      <span class="w" lang="en">he / she / it + <span class="der">s</span></span>
+      <span class="w" lang="en"><span class="bw">he</span> <span class="bs">/</span> <span class="bw">she</span> <span class="bs">/</span> <span class="bw">it</span> <span class="bp">+</span> <span class="bt der">s</span></span>
       <p>Запомни первым: хвост цепляется к глаголу, только когда действует он, она или оно. В русском глагол меняется под каждого. В английском под одного. Зато этого одного все и ловят.</p>
-      <button class="say" type="button" data-say="He works. She works. It works." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button>
+      <button class="say" type="button" data-say="He works. She works. It works." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </div>
 </section>
@@ -1010,10 +1089,10 @@ html.js .rv:not(.in){transform:translateY(26px)}
     <div class="sec-head"><span class="num-badge">02</span><h2 class="h2 rv">Зачем следить за <em>одной буквой</em></h2>
       <p class="sub rv">Без <span class="nb">-s</span> тебя поймут. Но услышат. Вот где это слышно сильнее всего.</p></div>
     <div class="why">
-      <article class="wc b rv"><img src="../media/t-katze.webp" alt="" width="120" height="137"><h3>Разговор с однокурсником</h3><p>Рассказываешь про друга, маму, препода. Каждая фраза про третье лицо. Каждая с хвостом.</p><span class="de" lang="en">She works in Rome.<button class="say" type="button" data-say="She works in Rome." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="wc o rv"><img src="../media/t-eule.webp" alt="" width="120" height="157"><h3>Устный экзамен</h3><p>На speaking грамматическую точность слушают по таким мелочам. Потерянная <span class="nb">-s</span> звучит громче, чем кажется.</p><span class="de" lang="en">My city has two rivers.<button class="say" type="button" data-say="My city has two rivers." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="wc t rv"><img src="../media/t-hund.webp" alt="" width="120" height="121"><h3>Работа и письма</h3><p>Описываешь, кто что делает в команде. Your manager approves, the client pays. Хвосты везде.</p><span class="de" lang="en">The client pays on Friday.<button class="say" type="button" data-say="The client pays on Friday." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="wc r rv"><img src="../media/t-elefant.webp" alt="" width="120" height="114"><h3>Сериалы и фильмы</h3><p>Начнёшь слышать, как герои с акцентом теряют <span class="nb">-s</span>. И перестанешь терять сам.</p><span class="de" lang="en">He wants money.<button class="say" type="button" data-say="He wants money." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
+      <article class="wc b rv"><img src="../media/t-katze.webp" alt="" width="120" height="137"><h3>Разговор с однокурсником</h3><p>Рассказываешь про друга, маму, препода. Каждая фраза про третье лицо. Каждая с хвостом.</p><span class="de" lang="en">She works in Rome.<button class="say" type="button" data-say="She works in Rome." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="wc o rv"><img src="../media/t-eule.webp" alt="" width="120" height="157"><h3>Устный экзамен</h3><p>На speaking грамматическую точность слушают по таким мелочам. Потерянная <span class="nb">-s</span> звучит громче, чем кажется.</p><span class="de" lang="en">My city has two rivers.<button class="say" type="button" data-say="My city has two rivers." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="wc t rv"><img src="../media/t-hund.webp" alt="" width="120" height="121"><h3>Работа и письма</h3><p>Описываешь, кто что делает в команде. Your manager approves, the client pays. Хвосты везде.</p><span class="de" lang="en">The client pays on Friday.<button class="say" type="button" data-say="The client pays on Friday." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="wc r rv"><img src="../media/t-elefant.webp" alt="" width="120" height="114"><h3>Сериалы и фильмы</h3><p>Начнёшь слышать, как герои с акцентом теряют <span class="nb">-s</span>. И перестанешь терять сам.</p><span class="de" lang="en">He wants money.<button class="say" type="button" data-say="He wants money." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
     </div>
   </div>
   <div class="wv" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 30 Q 180 6 360 30 T 720 30 T 1080 30 T 1440 30 T 1800 30 T 2160 30 T 2520 30 T 2880 30 V60 H0Z" fill="#E4F4FD"/></svg></div>
@@ -1074,19 +1153,19 @@ html.js .rv:not(.in){transform:translateY(26px)}
       <p class="sub rv">Пишется <span class="nb">-s</span>, а звучит по-разному. Решает последний звук глагола. Буква тут обманывает, слушай ухом.</p></div>
     <div class="panels">
       <article class="panel p1 rv"><span class="tag">[s] после глухих</span><p class="morph"><span class="flip" data-from="work" data-to="works" lang="en"></span></p>
-        <ul><li><b lang="en">asks</b><span>[s] <button class="say" type="button" data-say="asks" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">cooks</b><span>[s] <button class="say" type="button" data-say="cooks" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">likes</b><span>[s] <button class="say" type="button" data-say="likes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">sleeps</b><span>[s] <button class="say" type="button" data-say="sleeps" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li></ul>
+        <ul><li><b lang="en">asks</b><span>[s] <button class="say" type="button" data-say="asks" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">cooks</b><span>[s] <button class="say" type="button" data-say="cooks" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">likes</b><span>[s] <button class="say" type="button" data-say="likes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">sleeps</b><span>[s] <button class="say" type="button" data-say="sleeps" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li></ul>
         <p class="note">K, p, t, f на конце. Like пишется с e, но последний звук [k], поэтому likes читается [laɪks].</p></article>
       <article class="panel p2 rv"><span class="tag">[z] после звонких</span><p class="morph"><span class="flip" data-from="play" data-to="plays" lang="en"></span></p>
-        <ul><li><b lang="en">loves</b><span>[z] <button class="say" type="button" data-say="loves" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">reads</b><span>[z] <button class="say" type="button" data-say="reads" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">runs</b><span>[z] <button class="say" type="button" data-say="runs" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">studies</b><span>[z] <button class="say" type="button" data-say="studies" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li></ul>
+        <ul><li><b lang="en">loves</b><span>[z] <button class="say" type="button" data-say="loves" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">reads</b><span>[z] <button class="say" type="button" data-say="reads" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">runs</b><span>[z] <button class="say" type="button" data-say="runs" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">studies</b><span>[z] <button class="say" type="button" data-say="studies" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li></ul>
         <p class="note">После гласных и звонких согласных. Хвост жужжит, как пчела.</p></article>
       <article class="panel p3 rv"><span class="tag">[ɪz] отдельный слог</span><p class="morph"><span class="flip" data-from="watch" data-to="watches" lang="en"></span></p>
-        <ul><li><b lang="en">washes</b><span>[ɪz] <button class="say" type="button" data-say="washes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">fixes</b><span>[ɪz] <button class="say" type="button" data-say="fixes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">buzzes</b><span>[ɪz] <button class="say" type="button" data-say="buzzes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">dances</b><span>[ɪz] <button class="say" type="button" data-say="dances" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li></ul>
+        <ul><li><b lang="en">washes</b><span>[ɪz] <button class="say" type="button" data-say="washes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">fixes</b><span>[ɪz] <button class="say" type="button" data-say="fixes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">buzzes</b><span>[ɪz] <button class="say" type="button" data-say="buzzes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">dances</b><span>[ɪz] <button class="say" type="button" data-say="dances" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li></ul>
         <p class="note">После шипящих и свистящих. Глагол становится на слог длиннее. Dances тоже тут.</p></article>
       <article class="panel p4 rv"><span class="tag">особые</span><p class="morph"><span class="flip" data-from="say" data-to="says" lang="en"></span></p>
-        <ul><li><b lang="en">says</b><span>[sez] <button class="say" type="button" data-say="says" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">does</b><span>[dʌz] <button class="say" type="button" data-say="does" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">has</b><span>[hæz] <button class="say" type="button" data-say="has" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">goes</b><span>[ɡəʊz] <button class="say" type="button" data-say="goes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li></ul>
+        <ul><li><b lang="en">says</b><span>[sez] <button class="say" type="button" data-say="says" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">does</b><span>[dʌz] <button class="say" type="button" data-say="does" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">has</b><span>[hæz] <button class="say" type="button" data-say="has" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">goes</b><span>[ɡəʊz] <button class="say" type="button" data-say="goes" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li></ul>
         <p class="note">Says читается [sez]. Does читается [dʌz]. Пишутся как обычно, звучат как хотят.</p></article>
       <article class="panel p5 rv"><span class="tag">без хвоста</span><p class="morph"><span class="flip" data-from="he can" data-to="he can" lang="en"></span></p>
-        <ul><li><b lang="en">can swim</b><span>никак <button class="say" type="button" data-say="can swim" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">must go</b><span>никак <button class="say" type="button" data-say="must go" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">should call</b><span>никак <button class="say" type="button" data-say="should call" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li><li><b lang="en">may rain</b><span>никак <button class="say" type="button" data-say="may rain" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></li></ul>
+        <ul><li><b lang="en">can swim</b><span>никак <button class="say" type="button" data-say="can swim" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">must go</b><span>никак <button class="say" type="button" data-say="must go" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">should call</b><span>никак <button class="say" type="button" data-say="should call" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li><li><b lang="en">may rain</b><span>никак <button class="say" type="button" data-say="may rain" aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></li></ul>
         <p class="note">Модальные глаголы не меняются никогда. И глагол после них тоже голый.</p></article>
     </div>
     <div class="rule-strip rv"><span class="big" lang="en">[s] [z] [ɪz]</span><p><b>Не знаешь, какой звук?</b> Положи руку на горло и скажи глагол без хвоста. Вибрирует на конце: [z]. Тихо: [s]. Шипит: [ɪz].</p></div>
@@ -1144,10 +1223,10 @@ html.js .rv:not(.in){transform:translateY(26px)}
     <div class="sec-head"><span class="num-badge">10</span><h2 class="h2 rv">Модальным хвост <em>не нужен</em></h2>
       <p class="sub rv">Can, must, should, may, will. Они не меняются и глагол после себя оставляют голым. He can swims звучит так, будто плывёт сам глагол.</p></div>
     <div class="asm-grid">
-      <div class="asm rv"><div class="slots" data-sent="He|can|swim." data-k="2" lang="en"></div><p class="tr">Он умеет плавать. Can без хвоста, swim без хвоста.</p><button class="say" type="button" data-say="He can swim." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="asm rv"><div class="slots" data-sent="She|should|call|mom." data-k="2" lang="en"></div><p class="tr">Ей стоит позвонить маме. Should делает совет, хвост не нужен.</p><button class="say" type="button" data-say="She should call mom." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="asm rv"><div class="slots" data-sent="It|may|rain|today." data-k="2" lang="en"></div><p class="tr">Сегодня может пойти дождь. Rain голый, хотя it.</p><button class="say" type="button" data-say="It may rain today." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
-      <div class="asm rv"><div class="slots" data-sent="He|has|to|work." data-k="1" lang="en"></div><p class="tr">Ему надо работать. Подстава: have to модальным не считается, поэтому has to.</p><button class="say" type="button" data-say="He has to work." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div>
+      <div class="asm rv"><div class="slots" data-sent="He|can|swim." data-k="2" lang="en"></div><p class="tr">Он умеет плавать. Can без хвоста, swim без хвоста.</p><button class="say" type="button" data-say="He can swim." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <div class="asm rv"><div class="slots" data-sent="She|should|call|mom." data-k="2" lang="en"></div><p class="tr">Ей стоит позвонить маме. Should делает совет, хвост не нужен.</p><button class="say" type="button" data-say="She should call mom." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <div class="asm rv"><div class="slots" data-sent="It|may|rain|today." data-k="2" lang="en"></div><p class="tr">Сегодня может пойти дождь. Rain голый, хотя it.</p><button class="say" type="button" data-say="It may rain today." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <div class="asm rv"><div class="slots" data-sent="He|has|to|work." data-k="1" lang="en"></div><p class="tr">Ему надо работать. Подстава: have to модальным не считается, поэтому has to.</p><button class="say" type="button" data-say="He has to work." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
     </div>
     <p class="hint"><svg class="ic"><use href="#i-ear"/></svg>Модальный уже показал смысл: может, должен, стоит. Глаголу остаётся просто стоять в словарной форме.</p>
   </div>
@@ -1159,12 +1238,12 @@ html.js .rv:not(.in){transform:translateY(26px)}
     <div class="sec-head"><span class="num-badge">11</span><h2 class="h2 rv">Исключения и <em>подставы</em></h2>
       <p class="sub rv">Без них правило было бы слишком добрым. Шесть штук, которые ловят даже уверенных.</p></div>
     <div class="exc">
-      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">🫴</span><h3 lang="en">have превращается в has</h3></div><p>Have не берёт <span class="nb">-s</span>. Он меняется целиком: he has. Haves не существует. My mom has a cat.</p><span class="de-l" lang="en">My mom has a cat.<button class="say" type="button" data-say="My mom has a cat." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">🙋</span><h3 lang="en">be превращается в is</h3></div><p>Глагол be вообще живёт по своим законам: I am, you are, he is. Хвост <span class="nb">-s</span> спрятан в is.</p><span class="de-l" lang="en">She is from Kazakhstan.<button class="say" type="button" data-say="She is from Kazakhstan." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">💬</span><h3 lang="en">says читается [sez]</h3></div><p>Пишется по правилу, звучит нет. Никаких "сейз". Коротко: [sez]. Носитель это слышит сразу.</p><span class="de-l" lang="en">He says hi.<button class="say" type="button" data-say="He says hi." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">✅</span><h3 lang="en">does читается [dʌz]</h3></div><p>Do плюс es, и звук меняется. Не "дуз", а [dʌz]. Тот же does в вопросах.</p><span class="de-l" lang="en">She does her homework at night.<button class="say" type="button" data-say="She does her homework at night." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">💃</span><h3 lang="en">dances, changes, uses</h3></div><p>Хвост просто <span class="nb">-s</span>, потому что e уже есть. А звук [ɪz], потому что перед ним шипящий звук. Буква обманывает.</p><span class="de-l" lang="en">She dances salsa.<button class="say" type="button" data-say="She dances salsa." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
-      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">👥</span><h3 lang="en">everybody знает один</h3></div><p>Everybody, nobody, everyone, someone: глагол с хвостом. Хотя людей вроде много.</p><span class="de-l" lang="en">Everybody knows Marco.<button class="say" type="button" data-say="Everybody knows Marco." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
+      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">🫴</span><h3 lang="en">have превращается в has</h3></div><p>Have не берёт <span class="nb">-s</span>. Он меняется целиком: he has. Haves не существует. My mom has a cat.</p><span class="de-l" lang="en">My mom has a cat.<button class="say" type="button" data-say="My mom has a cat." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">🙋</span><h3 lang="en">be превращается в is</h3></div><p>Глагол be вообще живёт по своим законам: I am, you are, he is. Хвост <span class="nb">-s</span> спрятан в is.</p><span class="de-l" lang="en">She is from Kazakhstan.<button class="say" type="button" data-say="She is from Kazakhstan." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">💬</span><h3 lang="en">says читается [sez]</h3></div><p>Пишется по правилу, звучит нет. Никаких "сейз". Коротко: [sez]. Носитель это слышит сразу.</p><span class="de-l" lang="en">He says hi.<button class="say" type="button" data-say="He says hi." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">✅</span><h3 lang="en">does читается [dʌz]</h3></div><p>Do плюс es, и звук меняется. Не "дуз", а [dʌz]. Тот же does в вопросах.</p><span class="de-l" lang="en">She does her homework at night.<button class="say" type="button" data-say="She does her homework at night." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">💃</span><h3 lang="en">dances, changes, uses</h3></div><p>Хвост просто <span class="nb">-s</span>, потому что e уже есть. А звук [ɪz], потому что перед ним шипящий звук. Буква обманывает.</p><span class="de-l" lang="en">She dances salsa.<button class="say" type="button" data-say="She dances salsa." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
+      <article class="ex-c rv"><div class="hd"><span aria-hidden="true">👥</span><h3 lang="en">everybody знает один</h3></div><p>Everybody, nobody, everyone, someone: глагол с хвостом. Хотя людей вроде много.</p><span class="de-l" lang="en">Everybody knows Marco.<button class="say" type="button" data-say="Everybody knows Marco." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span></button></span></article>
     </div>
   </div>
 </section>
@@ -1253,16 +1332,35 @@ function whenVisible(node, on, off){
   new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? on() : (off && off()); }); }, {rootMargin:'120px 0px'}).observe(node);
 }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var EQZ = '<span class="eqz" aria-hidden="true"><i></i><i></i><i></i></span>';
 var ICON = function(n){ return '<svg class="ic"><use href="#i-' + n + '"/></svg>'; };
-var SAY = function(t){ return '<button class="say" type="button" data-say="' + t.replace(/"/g,'&quot;') + '" aria-label="Послушать">' + ICON('volume-2') + '</button>'; };
+var SAY = function(t){ return '<button class="say" type="button" data-say="' + t.replace(/"/g,'&quot;') + '" aria-label="Послушать">' + ICON('volume-2') + EQZ + '</button>'; };
 var TYPE = {s:'der', es:'die', ies:'das', sp:'der'};
 
 /* ---------- speech (en, никогда не запускается сам) ---------- */
 var synth = window.speechSynthesis, voice = null;
 function pickVoice(){ if (!synth) return; var vs = synth.getVoices(); voice = vs.filter(function(v){ return /^en(-|_)(US|GB)/i.test(v.lang); })[0] || vs.filter(function(v){ return /^en/i.test(v.lang); })[0] || null; }
 if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; } else document.documentElement.classList.add('no-tts');
-function say(t){ if (!synth) return; try { synth.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice; u.rate = .9; synth.speak(u); } catch (e) {} }
-document.addEventListener('click', function(e){ var b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.getAttribute('data-say')); } });
+/* кнопка, которая сейчас говорит: эквалайзер вместо иконки, пока идёт звук */
+var spBtn = null, spU = null, spTimer = null;
+function setSpeaking(b, on){ if (!b) return; b.classList.toggle('speaking', on); if (b.classList.contains('snd')) b.classList.toggle('play', on); }
+function endSpeak(u){ if (u && u !== spU) return; clearTimeout(spTimer); setSpeaking(spBtn, false); spBtn = null; spU = null; }
+function say(t, b){
+  if (!synth) return;
+  try {
+    synth.cancel(); endSpeak();
+    var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice; u.rate = .9;
+    if (b) {
+      if (!b.classList.contains('snd') && !b.querySelector('.eqz')) b.insertAdjacentHTML('beforeend', EQZ);
+      spBtn = b; spU = u; setSpeaking(b, true);
+      spTimer = setTimeout(function(){ endSpeak(u); }, 2500 + t.length * 90);
+      u.onstart = function(){ if (spU === u) setSpeaking(b, true); };
+      u.onend = u.onerror = function(){ endSpeak(u); };
+    }
+    synth.speak(u);
+  } catch (e) {}
+}
+document.addEventListener('click', function(e){ var b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.getAttribute('data-say'), b); } });
 
 /* ---------- toc, menu, progress ---------- */
 var secs = $$('section[data-toc]');
@@ -1356,7 +1454,7 @@ var VB = [
 ];
 var SND_LBL = {s:'[s]', z:'[z]', iz:'[ɪz]', none:'без хвоста'};
 var SND_CLS = {s:'der', z:'die', iz:'das', none:'der'};
-var tabs = $('#lexTabs'), lex = $('#lexGrid'), curCat = 's', curF = 'all';
+var tabs = $('#lexTabs'), lex = $('#lexGrid'), curCat = 's', curF = 'all', lexReady = false;
 CATS.forEach(function(c){
   var n = VB.filter(function(x){ return x[0] === c[0]; }).length;
   var b = el('button', 'tab'); b.type = 'button'; b.setAttribute('data-c', c[0]); b.setAttribute('aria-pressed', c[0] === curCat ? 'true' : 'false');
@@ -1373,6 +1471,8 @@ function drawLex(){
     lex.appendChild(c);
   });
   if (!lex.children.length) lex.innerHTML = '<p class="hint">Тут таких нет. Переключи звук.</p>';
+  else if (G && lexReady) gsap.from($$('.card', lex), {y:18, autoAlpha:0, duration:.4, stagger:.03, ease:'power3.out', clearProps:'transform,opacity,visibility'});
+  lexReady = true;
 }
 tabs.addEventListener('click', function(e){ var b = e.target.closest('.tab'); if (!b) return; curCat = b.getAttribute('data-c'); $$('.tab', tabs).forEach(function(t){ t.setAttribute('aria-pressed', t === b ? 'true' : 'false'); }); drawLex(); });
 $('#lexFilt').addEventListener('click', function(e){ var b = e.target.closest('.fbtn'); if (!b) return; curF = b.getAttribute('data-f'); $$('.fbtn', this).forEach(function(t){ t.setAttribute('aria-pressed', t === b ? 'true' : 'false'); }); drawLex(); });
@@ -1521,7 +1621,7 @@ function drawSnd(){
   });
 }
 drawSnd();
-sndBox.addEventListener('click', function(e){ var b = e.target.closest('.snd'); if (!b) return; $$('.snd', sndBox).forEach(function(x){ x.classList.remove('play'); }); b.classList.add('play'); clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('play'); }, 2600); if (G) gsap.fromTo(b, {rotation:-3}, {rotation:0, duration:.5, ease:'elastic.out(1,.4)'}); });
+sndBox.addEventListener('click', function(e){ var b = e.target.closest('.snd'); if (!b) return; if (!synth) { $$('.snd', sndBox).forEach(function(x){ x.classList.remove('play'); }); b.classList.add('play'); clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('play'); }, 2600); } if (G) gsap.fromTo(b, {rotation:-3}, {rotation:0, duration:.5, ease:'elastic.out(1,.4)'}); });
 $$('.mode button').forEach(function(b){ b.addEventListener('click', function(){ sMode = b.getAttribute('data-m'); $$('.mode button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); drawSnd(); if (G) gsap.fromTo('.snd .end', {yPercent:-60, scale:.5}, {yPercent:0, scale:1, duration:.45, stagger:.03, ease:'back.out(3)'}); }); });
 
 /* ---------- где ошибаются ---------- */
@@ -1719,8 +1819,99 @@ if (pmR) {
   };
   pmR.addEventListener('input', pmUpd); pmUpd();
 }
-revealAll();
-if (G) { addEventListener('load', function(){ ScrollTrigger.refresh(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); }); }
+
+/* ---------- хореография прокрутки (GSAP + ScrollTrigger) ---------- */
+function motion(){
+  var root = document.documentElement;
+  root.classList.add('gs');
+  var EASE = 'power3.out';
+
+  /* hero: заголовок по буквам, хвост -s падает последним */
+  var h1 = $('.hero .h1'), tail = null, chars = [];
+  if (h1) {
+    h1.setAttribute('aria-label', h1.textContent);
+    Array.prototype.slice.call(h1.childNodes).forEach(function(n){
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.nodeValue.split('').forEach(function(ch){ var c = el('span', 'hc', ch === ' ' ? '&nbsp;' : ch); c.setAttribute('aria-hidden', 'true'); frag.appendChild(c); chars.push(c); });
+        h1.replaceChild(frag, n);
+      } else if (n.nodeType === 1) { n.classList.add('hc', 'tl'); n.setAttribute('aria-hidden', 'true'); tail = n; }
+    });
+  }
+  root.classList.remove('pre');
+  var hero = gsap.timeline({defaults:{ease:EASE}});
+  hero.from('.hero .script', {y:-24, autoAlpha:0, duration:.6})
+    .from(chars, {yPercent:60, autoAlpha:0, rotation:6, duration:.7, stagger:.045, ease:'power4.out'}, '-=.3');
+  if (tail) hero.from(tail, {yPercent:-160, rotation:-30, autoAlpha:0, duration:.9, ease:'bounce.out'}, '-=.2');
+  hero.from('.hero .lead', {y:20, autoAlpha:0, duration:.6}, '-=.65')
+    .from('.hero .row > *', {y:18, autoAlpha:0, duration:.5, stagger:.08}, '-=.4')
+    .from('.hero .meta .pill', {y:12, autoAlpha:0, duration:.4, stagger:.06}, '-=.3')
+    .fromTo('.hero .stk', {'--dy':'-90px', autoAlpha:0}, {'--dy':'0px', autoAlpha:1, duration:1, stagger:.18, ease:'bounce.out'}, .35);
+  /* наклейки и декор чуть отстают от прокрутки: глубина */
+  $$('.hero .stk').forEach(function(s, i){
+    gsap.fromTo(s, {'--py':'0px'}, {'--py': (i ? -70 : -120) + 'px', ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:1}});
+  });
+  $$('.prop').forEach(function(pr){
+    gsap.fromTo(pr, {'--py':'50px'}, {'--py':'-50px', ease:'none', scrollTrigger:{trigger:pr.parentNode, start:'top bottom', end:'bottom top', scrub:1}});
+  });
+  var ring = $('.ad-hero .ring');
+  if (ring) gsap.fromTo(ring, {rotation:-40}, {rotation:60, ease:'none', scrollTrigger:{trigger:'.ad-hero', start:'top bottom', end:'bottom top', scrub:1}});
+
+  /* заголовки секций: номер прыгает, строка выезжает из-под маски, подзаголовок следом */
+  $$('.sec-head').forEach(function(h){
+    var badge = $('.num-badge', h), h2 = $('.h2', h), sub = $('.sub', h);
+    $$('.rv', h).forEach(function(r){ r.classList.add('in'); });
+    var tl = gsap.timeline({defaults:{ease:EASE}, scrollTrigger:{trigger:h, start:'top 86%', once:true}});
+    if (badge) tl.from(badge, {scale:.4, rotation:-30, autoAlpha:0, duration:.6, ease:'back.out(2.6)'});
+    if (h2) tl.fromTo(h2, {clipPath:'inset(0% 0% 100% 0%)', y:44}, {clipPath:'inset(0% 0% -25% 0%)', y:0, duration:.85, ease:'power4.out', clearProps:'clipPath,transform'}, badge ? '-=.35' : 0);
+    if (sub) tl.from(sub, {y:16, autoAlpha:0, duration:.6}, '-=.55');
+  });
+
+  /* всё остальное с .rv: группами, с лёгкой лесенкой */
+  var items = $$('.rv').filter(function(r){ return !r.closest('.sec-head'); });
+  items.forEach(function(r){ r.classList.add('in'); });
+  gsap.set(items, {autoAlpha:0, y:36});
+  ScrollTrigger.batch(items, {start:'top 90%', once:true, onEnter:function(batch){
+    gsap.to(batch, {autoAlpha:1, y:0, duration:.8, ease:EASE, stagger:.08, overwrite:true, clearProps:'transform,opacity,visibility'});
+  }});
+
+  /* схема правила: he, she, it по очереди, плюс, и хвост s падает и подпрыгивает */
+  var br = $('.big-rule');
+  if (br && $('.bt', br)) {
+    gsap.timeline({defaults:{ease:EASE}, scrollTrigger:{trigger:br, start:'top 80%', once:true}})
+      .from($$('.bw', br), {y:46, autoAlpha:0, duration:.45, stagger:.1, ease:'back.out(2)'}, .1)
+      .from($$('.bs', br), {autoAlpha:0, duration:.25, stagger:.1}, '<.08')
+      .from($('.bp', br), {scale:.3, rotation:-90, autoAlpha:0, duration:.35, ease:'back.out(3)'}, '-=.15')
+      .from($('.bt', br), {y:-120, rotation:-35, autoAlpha:0, duration:.75, ease:'bounce.out'}, '-=.05')
+      .to($('.bt', br), {scale:1.2, duration:.14, yoyo:true, repeat:1, ease:'power2.out'})
+      .from($$('p, .say', br), {x:24, autoAlpha:0, duration:.5, stagger:.1}, .45);
+  }
+  /* три звука: [s] [z] [ɪz] выпрыгивают по одному */
+  var big = $('.rule-strip .big');
+  if (big) {
+    big.innerHTML = big.textContent.split(' ').map(function(w){ return '<span>' + w + '</span>'; }).join(' ');
+    gsap.from($$('span', big), {y:-40, rotation:function(i){ return [-12, 8, -6][i] || 0; }, autoAlpha:0, duration:.7, stagger:.16, ease:'bounce.out', scrollTrigger:{trigger:big, start:'top 85%', once:true}});
+  }
+  /* фото Диаса: кадр открывается шторкой, снимок внутри доводится с лёгкого зума */
+  $$('.au-ph, .au-ph2').forEach(function(f, i){
+    var img = $('img', f);
+    gsap.timeline({scrollTrigger:{trigger:f, start:'top 85%', once:true}, delay:i * .25})
+      .fromTo(f, {clipPath:'inset(100% 0% 0% 0% round 22px)'}, {clipPath:'inset(0% 0% 0% 0% round 22px)', duration:1.1, ease:'power4.inOut', clearProps:'clipPath'})
+      .from(img, {scale:1.2, duration:1.5, ease:'power3.out', clearProps:'scale,transform'}, 0);
+  });
+  /* дни недели в рекламе: по одному */
+  var wk = $$('.wk li');
+  if (wk.length) gsap.from(wk, {y:14, scale:.8, autoAlpha:0, duration:.4, stagger:.06, ease:'back.out(2.4)', scrollTrigger:{trigger:'.wk', start:'top 85%', once:true}});
+  /* маршрут: карточки остановок вылетают сеткой */
+  /* (остановки уже в общей лесенке .rv) */
+
+  /* запасной путь: если что-то осталось скрытым над экраном (переход по якорю), показать */
+  function sweep(){ items.forEach(function(r){ if (r.getBoundingClientRect().top < innerHeight && getComputedStyle(r).visibility === 'hidden') gsap.to(r, {autoAlpha:1, y:0, duration:.5, clearProps:'transform,opacity,visibility'}); }); }
+  addEventListener('load', function(){ ScrollTrigger.refresh(); sweep(); });
+  addEventListener('hashchange', function(){ setTimeout(sweep, 900); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+}
+if (G) motion(); else { document.documentElement.classList.remove('pre'); revealAll(); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', diasInit); else diasInit();
 </script>
